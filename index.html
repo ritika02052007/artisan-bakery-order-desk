@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Order desk for Artisan Bakery floor staff: view, search and add today's orders.">
+  <title>Order Desk | Artisan Bakery</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-autoinit="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <h1>Artisan Bakery Order Desk</h1>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#orders-heading">Orders</a></li>
+          <li><a href="#form-heading">New order</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="panel" aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Today's orders</h2>
+      <div class="field">
+        <label for="search">Search by customer or item</label>
+        <input id="search" type="search" autocomplete="off">
+      </div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <ul id="order-list" class="order-list" aria-label="Orders" aria-busy="true"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add an order</h2>
+      <form id="order-form" novalidate>
+        <div class="field">
+          <label for="f-name">Customer name</label>
+          <input id="f-name" name="name" type="text" autocomplete="off" aria-required="true" aria-describedby="f-name-error">
+          <p class="field-error" id="f-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-item">Item</label>
+          <select id="f-item" name="item" aria-required="true" aria-describedby="f-item-error">
+            <option value="">Choose an item</option>
+            <option>Sourdough Loaf</option>
+            <option>Croissant</option>
+            <option>Baguette</option>
+            <option>Cinnamon Roll</option>
+            <option>Custom Cake</option>
+          </select>
+          <p class="field-error" id="f-item-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-quantity">Quantity (1 to 50)</label>
+          <input id="f-quantity" name="quantity" type="number" min="1" max="50" inputmode="numeric" aria-required="true" aria-describedby="f-quantity-error">
+          <p class="field-error" id="f-quantity-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-time">Pickup time</label>
+          <input id="f-time" name="time" type="time" aria-required="true" aria-describedby="f-time-error">
+          <p class="field-error" id="f-time-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-notes">Notes (optional, up to 200 characters)</label>
+          <textarea id="f-notes" name="notes" rows="3" aria-describedby="f-notes-error"></textarea>
+          <p class="field-error" id="f-notes-error" hidden></p>
+        </div>
+        <button type="submit" class="button" aria-label="Add order to today's list">Add order</button>
+      </form>
+      <p id="confirmation" class="confirmation" role="status" tabindex="-1"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Artisan Bakery staff use only. Orders are kept in this browser session.</p>
+  </footer>
+</body>
+</html>

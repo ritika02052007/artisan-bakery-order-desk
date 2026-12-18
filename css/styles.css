@@ -1,0 +1,150 @@
+:root {
+  --color-900: #000000;
+  --color-700: #333333;
+  --color-500: #595959;
+  --color-300: #bfbfbf;
+  --color-100: #f2f2f2;
+  --color-0: #ffffff;
+  --color-error: #b00020;
+  --space-1: 16px;
+  --space-2: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--color-900);
+  background: var(--color-0);
+  line-height: 1.5;
+}
+
+body { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--color-900); outline-offset: 3px; }
+header :focus-visible, .skip-link:focus-visible { outline-color: var(--color-0); }
+
+.skip-link {
+  position: absolute;
+  left: var(--space-1);
+  top: -200px;
+  z-index: 10;
+  padding: var(--space-1);
+  background: var(--color-900);
+  color: var(--color-0);
+}
+.skip-link:focus { top: var(--space-1); }
+
+header { background: var(--color-900); color: var(--color-0); padding: var(--space-1); }
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+nav ul { list-style: none; display: flex; gap: var(--space-1); margin: 0; padding: 0; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-1);
+  color: var(--color-0);
+  text-decoration: underline;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-1);
+  display: grid;
+  gap: var(--space-2);
+}
+@media (min-width: 800px) {
+  .layout { grid-template-columns: 3fr 2fr; align-items: start; }
+}
+
+h2 { margin: 0 0 var(--space-1); font-size: 1.25rem; }
+
+.field { display: grid; gap: var(--space-1); margin-bottom: var(--space-1); }
+.field label { font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-1);
+  font: inherit;
+  color: var(--color-900);
+  background: var(--color-0);
+  border: 2px solid var(--color-700);
+  border-radius: 0;
+}
+textarea { padding: var(--space-1); resize: vertical; }
+[aria-invalid="true"] { border: 3px solid var(--color-error); }
+.field-error { margin: 0; font-weight: 600; color: var(--color-error); }
+.field-error[hidden] { display: none; }
+
+.button {
+  min-height: 48px;
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-0);
+  background: var(--color-900);
+  border: 2px solid var(--color-900);
+  border-radius: 0;
+  cursor: pointer;
+}
+.button:hover { background: var(--color-700); border-color: var(--color-700); }
+.button-secondary { color: var(--color-900); background: var(--color-0); }
+.button-secondary:hover { color: var(--color-0); }
+
+.feedback:empty, .confirmation:empty { display: none; }
+.feedback { margin-bottom: var(--space-1); }
+.feedback-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-100);
+}
+.feedback-inner p { margin: 0; }
+.confirmation { margin: var(--space-1) 0 0; padding: var(--space-1); border: 2px solid var(--color-900); }
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid var(--color-300);
+  border-top-color: var(--color-900);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+.order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.order {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--color-300);
+  background: var(--color-0);
+}
+.order-time {
+  padding-right: var(--space-1);
+  border-right: 2px dashed var(--color-900);
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.order-body { min-width: 0; overflow-wrap: anywhere; }
+.order-body p { margin: 0; }
+.order-customer { font-weight: 700; }
+.order-meta { color: var(--color-500); }
+
+footer { max-width: 1100px; margin: 0 auto; padding: var(--space-1); color: var(--color-500); }
+footer p { margin: 0; }
